@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CAKRA BINARA 31</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+font-family:Poppins,sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+/* Loading */
+
+.loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:9999;
+}
+
+.loader h1{
+font-family:Cinzel;
+font-size:3rem;
+color:#00ff88;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{opacity:.5;}
+50%{opacity:1;}
+100%{opacity:.5;}
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+position:relative;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(rgba(0,0,0,.6),
+rgba(0,0,0,.8)),
+url("hero.jpg");
+background-size:cover;
+background-position:center;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-family:Cinzel;
+font-size:6rem;
+letter-spacing:8px;
+color:white;
+text-shadow:
+0 0 15px #00ff88,
+0 0 30px #00ff88;
+animation:fadeUp 2s ease;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:15px;
+color:#dcdcdc;
+animation:fadeUp 3s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Smoke */
+
+.smoke{
+position:absolute;
+width:300%;
+height:300%;
+background:
+radial-gradient(circle,
+rgba(0,255,120,.15),
+transparent 70%);
+animation:smokeMove 20s linear infinite;
+}
+
+@keyframes smokeMove{
+0%{
+transform:translate(-20%,-20%);
+}
+50%{
+transform:translate(-10%,-5%);
+}
+100%{
+transform:translate(-20%,-20%);
+}
+}
+
+/* Particles */
+
+.particle{
+position:absolute;
+width:4px;
+height:4px;
+background:#00ff88;
+border-radius:50%;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100vh);
+}
+}
+
+/* About */
+
+.about{
+padding:120px 10%;
+text-align:center;
+}
+
+.about h2{
+font-family:Cinzel;
+font-size:3rem;
+color:#00ff88;
+margin-bottom:20px;
+}
+
+.about p{
+max-width:800px;
+margin:auto;
+line-height:2;
+font-size:1.1rem;
+}
+
+/* Gallery */
+
+.gallery{
+padding:100px 8%;
+}
+
+.gallery h2{
+text-align:center;
+font-size:3rem;
+font-family:Cinzel;
+color:#00ff88;
+margin-bottom:50px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.grid img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+transition:.5s;
+}
+
+.grid img:hover{
+transform:scale(1.05);
+box-shadow:0 0 30px #00ff88;
+}
+
+footer{
+padding:40px;
+text-align:center;
+background:#0a0a0a;
+}
+
+footer h3{
+color:#00ff88;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.about h2,
+.gallery h2{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+<h1>CAKRA BINARA 31</h1>
+</div>
+
+<section class="hero">
+
+<div class="smoke"></div>
+
+<div class="hero-content">
+<h1>CAKRA BINARA</h1>
+<p>THE GREEN GLADIATORS</p>
+</div>
+
+</section>
+
+<section class="about">
+
+<h2>OUR LEGACY</h2>
+
+<p>
+Bukan tentang siapa yang paling kuat.
+Tetapi siapa yang tetap berdiri hingga akhir.
+CAKRA BINARA bukan sekadar angkatan,
+melainkan keluarga yang akan selalu dikenang.
+</p>
+
+</section>
+
+<section class="gallery">
+
+<h2>GALLERY</h2>
+
+<div class="grid">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+<img src="foto5.jpg">
+<img src="foto6.jpg">
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>@cakrabinara31</h3>
+
+</footer>
+
+<script>
+
+setTimeout(()=>{
+document.querySelector(".loader").style.display="none";
+},2500);
+
+for(let i=0;i<80;i++){
+
+let p=document.createElement("div");
+
+p.classList.add("particle");
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=
+(Math.random()*8+5)+"s";
+
+document.body.appendChild(p);
+
+}
+
+</script>
+
+</body>
+</html>
